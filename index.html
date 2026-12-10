@@ -85,6 +85,16 @@ nav a:hover{background:rgba(127,127,127,.16);opacity:1}
 @keyframes slide{to{transform:translateX(-50%)}}
 /* collection */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:44px}
+.prod[hidden],.jnone[hidden]{display:none!important}
+.jsearch{display:flex;align-items:center;gap:10px;flex:0 1 360px;min-width:min(100%,260px);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:0 18px;min-height:50px;transition:border-color .3s,box-shadow .3s}
+.jsearch:focus-within{border-color:#2F7D2E;box-shadow:0 0 0 4px rgba(47,125,46,.14)}
+.jsearch svg{width:20px;height:20px;color:var(--soft);flex:none}
+.jsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:16px Inter,sans-serif;color:var(--ink);padding:12px 0}
+.jcount{margin:-26px 0 18px;font-size:14px;color:var(--soft);min-height:1px}
+.jnone{text-align:center;padding:30px 16px;border:2px dashed #E9B872;background:#FFF6E6;border-radius:24px}
+.jnone p{margin:0 auto 14px}
+@media(max-width:600px){.jsearch{flex:1 1 100%}.jcount{margin:-12px 0 14px}}
+
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:all .3s}
 .chip:hover{border-color:var(--ink)}.chip[aria-pressed=true]{background:#2F7D2E;border-color:#2F7D2E;color:#fff}
@@ -550,8 +560,11 @@ Je souhaite passer une commande 😊" href="#"><svg aria-hidden="true"><use href
  <div class="wrap">
   <div class="head rv">
    <div><div class="kick">La collection</div><h2 id="h-jus">Nos jus naturels</h2><p class="lead" style="margin:0">Onze recettes, un seul principe&nbsp;: le fruit, et rien d’autre.</p></div>
+   <label class="jsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="jq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Chercher un jus : mangue, bissap…" aria-label="Chercher un jus par nom ou par fruit"></label>
   </div>
+  <p class="jcount" id="jcount" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
+  <div class="jnone" id="jnone" hidden><p>Aucun jus ne correspond à « <b id="jqv"></b> ».</p><button class="btn btn-ink" type="button" data-atelier>Composer ce jus moi-même →</button></div>
  </div>
 </section>
 
@@ -818,6 +831,11 @@ $('#track').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
 $('#grid').innerHTML=J.map((j,i)=>`<button class="prod rv" type="button" style="--d:${(i%4)*.08}s" data-open="${j.id}" data-f="${j.f}" aria-label="${esc(j.n)}, dès 500 FCFA. Choisir le format">
  <div class="tile" style="--t:${j.t};--t2:${j.t2}">${j.nick?`<span class="nick">${esc(j.nick)}</span>`:''}${pic(j,'loading="lazy"')}<span class="over" aria-hidden="true"><b>${esc(j.c)}</b><br>Sans sucre ajouté · 3 formats</span><span class="plus" aria-hidden="true">+</span></div>
  <div class="meta"><div><h3>${esc(j.n)}</h3><p>${esc(j.c)}</p></div><div class="from"><small>dès </small>500 FCFA</div></div></button>`).join('');
+
+{const jq=$('#jq');const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ jq.addEventListener('input',()=>{const q=nz(jq.value);let n=0;
+  $$('#grid .prod').forEach(k=>{const j=J.find(x=>x.id==k.dataset.open),hay=nz([j.n,j.c,j.nick||''].join(' '));const ok=!q||hay.includes(q);k.hidden=!ok;if(ok){n++;k.classList.add('in')}});
+  $('#jcount').textContent=q?(n?`${n} jus trouvé${n>1?'s':''}`:''):'';$('#jnone').hidden=!(q&&!n);$('#jqv').textContent=jq.value.trim()})}
 
 /* formats */
 $('#sizes').innerHTML=SIZES.map((s,i)=>`<div class="size rv" style="--d:${i*.1}s"><img src="img/b-mangue-passion.webp" alt="" style="--h:${[100,135,180][i]}px"><div><b>${fmt(s.p)}</b><span>Bouteille ${s.k}</span></div></div>`).join('');
