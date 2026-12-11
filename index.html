@@ -544,7 +544,7 @@ Je souhaite passer une commande 😊" href="#"><svg aria-hidden="true"><use href
    </div>
    <div class="now">
     <div class="arrows"><button type="button" id="prev" aria-label="Parfum précédent">←</button><button type="button" id="next" aria-label="Parfum suivant">→</button></div>
-    <div aria-live="polite"><b id="nowName">Mangue Passion</b><small id="nowComp">Mangue, passion · dès 500 FCFA</small></div>
+    <div aria-live="polite"><b id="nowName">Mangue Passion</b><small id="nowComp">Mangue, passion · dès 650 FCFA</small></div>
    </div>
 
   </div>
@@ -575,7 +575,7 @@ Je souhaite passer une commande 😊" href="#"><svg aria-hidden="true"><use href
    <h2 id="h-comp">Créez <em>votre</em> jus, à votre goût</h2>
    <p class="lead">Choisissez de 1 à 5 fruits parmi près de 40 fruits frais d’ici et d’ailleurs, dosez chacun comme vous l’aimez : nous pressons votre recette sur mesure, toujours sans sucre ajouté.</p>
    <ol class="tsteps"><li><em>1</em>Univers</li><li><em>2</em>Fruits</li><li><em>3</em>Dosage</li><li><em>4</em>Format</li><li><em>5</em>Quantité</li><li><em>6</em>Envoi</li></ol>
-   <button class="btn tcta" type="button" data-atelier>Je compose mon jus <span aria-hidden="true">→</span></button><p class="tnote">Même prix que nos jus · dès 500 FCFA</p>
+   <button class="btn tcta" type="button" data-atelier>Je compose mon jus <span aria-hidden="true">→</span></button><p class="tnote">Même prix que nos jus · dès 650 FCFA</p>
   </div>
   <div class="orbit rv" style="--d:.15s" aria-hidden="true">
    <div class="ring"></div>
@@ -782,7 +782,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA';
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SIZES=[{k:'200 ml',p:500},{k:'350 ml',p:1000},{k:'1 litre',p:4000}];
+const SIZES=[{k:'200 ml',p:650},{k:'350 ml',p:1000},{k:'1 litre',p:3500}];
 const J=[
  {id:'mangue-passion',n:'Mangue Passion',nick:'Sunset',c:'Mangue, passion',t:'#FBE3BE',t2:'#F8D29A',h:'#B85C08',g:'Mangue',f:'fruite'},
  {id:'bissap',n:'Bissap',c:'Fleurs de bissap',t:'#F6D3D9',t2:'#F0B9C3',h:'#7A1027',g:'Bissap',f:'local'},
@@ -814,7 +814,7 @@ function go(i){i=(i+H.length)%H.length;if(i===cur)return;const cur0=cur;cur=i;co
  $$('#show img').forEach((im,k)=>{im.classList.toggle('on',k===i);im.alt=k===i?'Bouteille S Smoothie '+j.n:''});
  $$('#dots button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
  const gi=$('#giant');gi.animate&&!reduce?gi.animate([{opacity:0,transform:'translateY(-50%) translateX(6%)'},{opacity:1,transform:'translateY(-50%)'}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'}):0;
- gi.textContent=j.g;$('#nowName').textContent=j.n;$('#nowComp').textContent=j.c+' · dès 500 FCFA';
+ gi.textContent=j.g;$('#nowName').textContent=j.n;$('#nowComp').textContent=j.c+' · dès 650 FCFA';
  if(timer){clearTimeout(timer);timer=setTimeout(()=>go(cur+1),DUR)}}
 function play(on){clearTimeout(timer);timer=on&&!reduce?setTimeout(()=>go(cur+1),DUR):null;dots.classList.toggle('paused',!timer)}
 go(0);play(true);
@@ -828,9 +828,9 @@ const words=['100 % naturel','Sans sucre ajouté','Sans conservateur chimique','
 $('#track').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
 
 /* collection */
-$('#grid').innerHTML=J.map((j,i)=>`<button class="prod rv" type="button" style="--d:${(i%4)*.08}s" data-open="${j.id}" data-f="${j.f}" aria-label="${esc(j.n)}, dès 500 FCFA. Choisir le format">
+$('#grid').innerHTML=J.map((j,i)=>`<button class="prod rv" type="button" style="--d:${(i%4)*.08}s" data-open="${j.id}" data-f="${j.f}" aria-label="${esc(j.n)}, dès 650 FCFA. Choisir le format">
  <div class="tile" style="--t:${j.t};--t2:${j.t2}">${j.nick?`<span class="nick">${esc(j.nick)}</span>`:''}${pic(j,'loading="lazy"')}<span class="over" aria-hidden="true"><b>${esc(j.c)}</b><br>Sans sucre ajouté · 3 formats</span><span class="plus" aria-hidden="true">+</span></div>
- <div class="meta"><div><h3>${esc(j.n)}</h3><p>${esc(j.c)}</p></div><div class="from"><small>dès </small>500 FCFA</div></div></button>`).join('');
+ <div class="meta"><div><h3>${esc(j.n)}</h3><p>${esc(j.c)}</p></div><div class="from"><small>dès </small>650 FCFA</div></div></button>`).join('');
 
 {const jq=$('#jq');const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  jq.addEventListener('input',()=>{const q=nz(jq.value);let n=0;
